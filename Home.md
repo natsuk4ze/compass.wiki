@@ -96,7 +96,7 @@ return trueHeading
 - [Sensor Type](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja)
 
 # Accuracy
-物理的なセンサーを使用する都合上、非常に不安定。正確さが求められる場面では、ユーザーにキャリブレーションを求める必要がある。
+物理的なセンサーを使用する都合上、非常に不安定。正確さが求められる場面では、ユーザーに[キャリブレーション](https://www.youtube.com/watch?v=cCMVQ5hxrRM)を求める必要がある。
 
 ## 取得の仕方
 
