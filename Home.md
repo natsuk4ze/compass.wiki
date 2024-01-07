@@ -60,7 +60,14 @@ override fun onSensorChanged(event: SensorEvent) {
 }
 ```
 
+位置情報を取得し、GeomagneticFieldから、declinationを求める
 ```kotlin
+locationListener = object : LocationListener {
+    override fun onLocationChanged(location: Location) {
+        currentLocation = location
+    }
+    ///
+}
 private fun calculateTrueHeading(azimuth: Float): Float {
     val declination = currentLocation?.let {
         val geoField = GeomagneticField(
@@ -71,10 +78,14 @@ private fun calculateTrueHeading(azimuth: Float): Float {
         )
         geoField.declination
     } ?: 0f
-    var trueHeading = azimuth + declination
-    if (trueHeading < 0) trueHeading += 360
-    if (trueHeading >= 360) trueHeading -= 360
-    return trueHeading
 }
 ```
 
+azimuthとdeclinationからtrueHeadingを計算
+```kotlin
+///
+var trueHeading = azimuth + declination
+if (trueHeading < 0) trueHeading += 360
+if (trueHeading >= 360) trueHeading -= 360
+return trueHeading
+```
