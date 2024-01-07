@@ -10,7 +10,7 @@ trueHeading: これは地理的な北極（真北）を基準とした方位角�
 
 ### 取得の仕方
 
-#### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。`CLHeading.trueHeading`で取得できる。
+#### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading](https://developer.apple.com/documentation/corelocation/clheading).trueHeadingで取得できる。
 
 ```swift
 public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
@@ -18,7 +18,7 @@ public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHe
 }
 ```
 
-#### - Android: android.hardware.Sensor ライブラリの`Sensor.TYPE_HEADING`を使う。
+#### - Android: android.hardware.Sensor ライブラリの[Sensor.TYPE_HEADING](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_HEADING)を使う。
 
 ```kotlin
 override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
@@ -29,7 +29,7 @@ override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPlugi
 ```
 
 しかし、`Sensor.TYPE_HEADING`はAPI33から追加された上に、搭載されているAndroidデバイスはまだ少ない。よって、
-ほとんどの場合は`Sensor.TYPE_ROTATION_VECTOR`をdeclinationで修正して計算する必要がある。
+ほとんどの場合は[Sensor.TYPE_ROTATION_VECTOR](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_ROTATION_VECTOR)をdeclinationで修正して計算する必要がある。
 
 地磁気に基づく方位角（azimuth）に地磁気の偏差（declination）を加えることで、真北に基づく方位角（trueHeading）を求める。
 
@@ -89,3 +89,7 @@ if (trueHeading < 0) trueHeading += 360
 if (trueHeading >= 360) trueHeading -= 360
 return trueHeading
 ```
+
+参考記事
+- [developing compass android application](https://talesofcode.com/developing-compass-android-application/)
+- [方位、方位角とは](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
