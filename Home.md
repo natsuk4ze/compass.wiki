@@ -100,10 +100,32 @@ return trueHeading
 ## 取得の仕方
 
 ### - iOS [CLHeading.headingAccuracy](https://developer.apple.com/documentation/corelocation/clheading/1423705-headingaccuracy)で取得できる。
-
+推定誤差。大きい程ずれていることになる。推定できない場合は負の値が返される。
 ```swift
 public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
-    eventSink?(newHeading.headingAccuracy < 0)
-    eventSink?(newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading)
+    eventSink?(newHeading.headingAccuracy)
+}
+```
+
+### - Android SensorEventListenerで取得。
+
+[SensorManager.SENSOR_STATUS_ACCURACY](https://developer.android.com/reference/kotlin/android/hardware/SensorManager#sensor_status_accuracy_high)で精度が取得できる。(degree)
+```kotlin
+override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
+    if (sensor != rotationVectorSensor && sensor != headingSensor) {
+        return
+    }
+    val shouldCalibrate = accuracy != SensorManager.SENSOR_STATUS_ACCURACY_HIGH
+    events.success(shouldCalibrate)
+}
+```
+
+[Rotaion Vector Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#rotation_vector)の
+event.values[4]で、推定誤差を取得できるが、推定するためのセンサーが搭載されていないデバイスも多く、その場合は-1が返される。(ラジアン)
+```kotlin
+override fun onSensorChanged(event: SensorEvent) {
+    if (event.sensor.type == Sensor.TYPE_ROTATION_VECTOR) {
+       var estimatedAccuracy = event.values[4]
+    }
 }
 ```
