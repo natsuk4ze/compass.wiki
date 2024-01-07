@@ -99,7 +99,7 @@ return trueHeading
 
 ## 取得の仕方
 
-### - iOS [CLHeading.headingAccuracy](https://developer.apple.com/documentation/corelocation/clheading/1423705-headingaccuracy)で取得できる。
+### - iOS: [CLHeading.headingAccuracy](https://developer.apple.com/documentation/corelocation/clheading/1423705-headingaccuracy)で取得できる。
 推定誤差。大きい程ずれていることになる。推定できない場合は負の値が返される。
 ```swift
 public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
@@ -107,7 +107,7 @@ public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHe
 }
 ```
 
-### - Android SensorEventListenerで取得。
+### - Android: SensorEventListenerで取得。
 
 [SensorManager.SENSOR_STATUS_ACCURACY](https://developer.android.com/reference/kotlin/android/hardware/SensorManager#sensor_status_accuracy_high)で精度が取得できる。(degree)
 ```kotlin
