@@ -1,4 +1,4 @@
-## magneticHeadingとtrueHeading
+# trueHeading
 
 magneticHeadingとtrueHeadingは、方向を示すために使用される2つの異なる種類の方位です。
 
@@ -8,9 +8,9 @@ trueHeading: これは地理的な北極（真北）を基準とした方位角�
 
 今回はより正確な北からの値を求めるためにtrueHeadingを利用する。
 
-### 取得の仕方
+## 取得の仕方
 
-#### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading](https://developer.apple.com/documentation/corelocation/clheading).trueHeadingで取得できる。
+### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading](https://developer.apple.com/documentation/corelocation/clheading).trueHeadingで取得できる。
 
 ```swift
 public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
@@ -18,7 +18,7 @@ public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHe
 }
 ```
 
-#### - Android: android.hardware.Sensor ライブラリの[Sensor.TYPE_HEADING](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_HEADING)を使う。
+### - Android: android.hardware.Sensor ライブラリの[Sensor.TYPE_HEADING](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_HEADING)を使う。
 
 ```kotlin
 override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
@@ -93,3 +93,6 @@ return trueHeading
 参考記事
 - [developing compass android application](https://talesofcode.com/developing-compass-android-application/)
 - [方位、方位角とは](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
+
+# Accuracy
+物理的なセンサーを使用する都合上、非常に不安定。正確さが求められる場面では、ユーザーにキャリブレーションを求める必要がある。
