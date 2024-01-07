@@ -132,3 +132,4 @@ override fun onSensorChanged(event: SensorEvent) {
 - [方位、方位角とは](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
 - [Sensor Type](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja)
 - [Android Compass Projet on GitHub](https://github.com/Kr0oked/Compass)
+- [getting heading by Apple](https://developer.apple.com/documentation/corelocation/getting_heading_and_course_information)
