@@ -10,7 +10,7 @@ trueHeading: これは地理的な北極（真北）を基準とした方位角�
 
 ### 取得の仕方
 
-#### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。`CLHeading.trueHeading`で簡単に取得できる。
+#### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。`CLHeading.trueHeading`で取得できる。
 
 ```swift
 public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
@@ -29,4 +29,52 @@ override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPlugi
 ```
 
 しかし、`Sensor.TYPE_HEADING`はAPI33から追加された上に、搭載されているAndroidデバイスはまだ少ない。よって、
-ほとんどの場合は`Sensor.TYPE_ROTATION_VECTOR`を使って自分で計算する必要がある。
+ほとんどの場合は`Sensor.TYPE_ROTATION_VECTOR`をdeclinationで修正して計算する必要がある。
+
+地磁気に基づく方位角（azimuth）に地磁気の偏差（declination）を加えることで、真北に基づく方位角（trueHeading）を求める。
+
+**計算式: trueHeading = azimuth + declination**
+> Azimuth (地磁気方位): これは、特定の地点から見た目標までの方向を地磁気の北を基準にした角度で表したものです。
+
+> Declination (地磁気の偏差): 地磁気の偏差は、ある場所における地磁気の北（磁北）と地理的な北（真北）との間の角度差です。この値は地理的な位置によって異なり、また時間の経過とともに変化します。
+
+センサーを追加
+```kotlin
+override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
+    ///
+    rotationVectorSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+    ///
+}
+```
+
+ROTATION_VECTORセンサーで、azimuthを計算
+```kotlin
+override fun onSensorChanged(event: SensorEvent) {
+    if (event.sensor.type == Sensor.TYPE_ROTATION_VECTOR) {
+        val rotationMatrix = FloatArray(9)
+        SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values)
+        val orientationAngles = FloatArray(3)
+        SensorManager.getOrientation(rotationMatrix, orientationAngles)
+        val azimuth = Math.toDegrees(orientationAngles[0].toDouble()).toFloat()
+    }
+}
+```
+
+```kotlin
+private fun calculateTrueHeading(azimuth: Float): Float {
+    val declination = currentLocation?.let {
+        val geoField = GeomagneticField(
+            it.latitude.toFloat(),
+            it.longitude.toFloat(),
+            it.altitude.toFloat(),
+            System.currentTimeMillis()
+        )
+        geoField.declination
+    } ?: 0f
+    var trueHeading = azimuth + declination
+    if (trueHeading < 0) trueHeading += 360
+    if (trueHeading >= 360) trueHeading -= 360
+    return trueHeading
+}
+```
+
