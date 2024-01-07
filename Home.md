@@ -10,7 +10,7 @@ trueHeading: これは地理的な北極（真北）を基準とした方位角�
 
 ## 取得の仕方
 
-### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading](https://developer.apple.com/documentation/corelocation/clheading).trueHeadingで取得できる。
+### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading)で取得できる。
 
 ```swift
 public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
@@ -96,3 +96,14 @@ return trueHeading
 
 # Accuracy
 物理的なセンサーを使用する都合上、非常に不安定。正確さが求められる場面では、ユーザーにキャリブレーションを求める必要がある。
+
+## 取得の仕方
+
+### - iOS [CLHeading.headingAccuracy](https://developer.apple.com/documentation/corelocation/clheading/1423705-headingaccuracy)で取得できる。
+
+```swift
+public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
+    eventSink?(newHeading.headingAccuracy < 0)
+    eventSink?(newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading)
+}
+```
