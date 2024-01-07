@@ -1,4 +1,4 @@
-# trueHeading
+# True Heading
 
 magneticHeadingとtrueHeadingは、方向を示すために使用される2つの異なる種類の方位です。
 
