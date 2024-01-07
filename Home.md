@@ -93,6 +93,7 @@ return trueHeading
 参考記事
 - [developing compass android application](https://talesofcode.com/developing-compass-android-application/)
 - [方位、方位角とは](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
+- [Sensor Type](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja)
 
 # Accuracy
 物理的なセンサーを使用する都合上、非常に不安定。正確さが求められる場面では、ユーザーにキャリブレーションを求める必要がある。
