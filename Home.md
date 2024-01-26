@@ -116,7 +116,7 @@ override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
 }
 ```
 
-[Rotaion Vector Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#rotation_vector)の
+[Rotation Vector Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#rotation_vector)の
 event.values[4]で、推定誤差を取得できるが、推定するためのセンサーが搭載されていないデバイスも多く、その場合は-1が返される。(ラジアン)
 ```kotlin
 override fun onSensorChanged(event: SensorEvent) {
@@ -124,6 +124,8 @@ override fun onSensorChanged(event: SensorEvent) {
        var estimatedAccuracy = event.values[4]
     }
 }
+[Heading Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#automotive_sensors)の
+event.values[1]で、推定誤差を取得できる。(degree)
 ```
 
 
