@@ -124,9 +124,9 @@ override fun onSensorChanged(event: SensorEvent) {
        var estimatedAccuracy = event.values[4]
     }
 }
+```
 [Heading Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#automotive_sensors)の
 event.values[1]で、推定誤差を取得できる。(degree)
-```
 
 
 参考記事
